@@ -277,36 +277,43 @@ async function loadReservations() {
     if (!res.ok) return;
     const { reserved } = await res.json();
     document.querySelectorAll('[data-reserve]').forEach((btn) => {
-      if (reserved.includes(btn.dataset.reserve)) {
+  btn.addEventListener('click', () => {
+    if (btn.parentElement.querySelector('.reserve-form')) return;
+    const form = document.createElement('form');
+    form.className = 'reserve-form';
+    form.innerHTML = `
+      <input type="text" placeholder="Tu nombre (no se muestra)" aria-label="Tu nombre" required />
+      <button class="button primary" type="submit">Confirmar reserva</button>
+      <p class="hint" hidden></p>`;
+    btn.after(form);
+    form.querySelector('input').focus();
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const name = form.querySelector('input').value.trim();
+      const note = form.querySelector('.hint');
+      const res = await fetch('/api/reserve', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ itemId: btn.dataset.reserve, name }),
+      }).catch(() => null);
+      if (res?.status === 201) {
+        const { code } = await res.json();
         btn.textContent = 'Reservado ✓';
         btn.disabled = true;
+        note.textContent = `¡Reservado! Guarda tu código por si quieres liberarla: ${code}`;
+        note.hidden = false;
+        form.querySelector('input').remove();
+        form.querySelector('button').remove();
+      } else if (res?.status === 409) {
+        btn.textContent = 'Reservado ✓';
+        btn.disabled = true;
+        note.textContent = 'Uy, alguien lo reservó justo antes que tú.';
+        note.hidden = false;
+      } else {
+        note.textContent = 'No se pudo reservar ahora, inténtalo de nuevo en un rato.';
+        note.hidden = false;
       }
     });
-  } catch { /* idem */ }
-}
-loadReservations();
-
-document.querySelectorAll('[data-reserve]').forEach((btn) => {
-  btn.addEventListener('click', async () => {
-    const name = window.prompt('¿A nombre de quién queda la reserva? (no se muestra en la página)');
-    if (!name?.trim()) return;
-    const res = await fetch('/api/reserve', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ itemId: btn.dataset.reserve, name }),
-    }).catch(() => null);
-    if (res?.status === 201) {
-      const { code } = await res.json();
-      btn.textContent = 'Reservado ✓';
-      btn.disabled = true;
-      window.alert(`¡Reservado! Tu código por si quieres liberar la reserva: ${code}`);
-    } else if (res?.status === 409) {
-      btn.textContent = 'Reservado ✓';
-      btn.disabled = true;
-      window.alert('Uy, alguien lo reservó justo antes que tú.');
-    } else {
-      window.alert('No se pudo reservar ahora, inténtalo de nuevo en un rato.');
-    }
   });
 });
 
