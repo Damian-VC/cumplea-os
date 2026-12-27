@@ -65,7 +65,6 @@ const setText = (id, text) => {
   document.getElementById(id).textContent = text;
 };
 
-setText('brand', `${invitacion.anfitrion} cumple`);
 setText('title', invitacion.titulo);
 setText('subtitle', invitacion.bajada);
 setText('description', invitacion.descripcion);
@@ -110,9 +109,9 @@ const collageImages = [
   'https://raw.githubusercontent.com/Damian-VC/cumplea-os/main/assets/mascotas/WhatsApp%20Image%202026-12-27%20at%2012.26.20.jpeg',
 ];
 const collageEl = document.getElementById('hero-collage');
-// 4 filas que se desplazan en direcciones alternadas; entre todas
+// 3 filas que se desplazan en direcciones alternadas; entre todas
 // pasan las 28 fotos. Cada fila se duplica para el loop continuo.
-const ROWS = 4;
+const ROWS = 3;
 for (let r = 0; r < ROWS; r++) {
   const row = document.createElement('div');
   row.className = 'collage-row' + (r % 2 ? ' reverse' : '');
