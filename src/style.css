@@ -539,5 +539,3 @@ footer {
 }
 .hero-text { text-shadow: 0 1px 14px rgba(253, 247, 251, 0.95), 0 0 3px rgba(253, 247, 251, 0.9); }
 
-/* El movimiento del carrusel lo maneja JS (recambio invisible) */
-.collage-track { animation: none; will-change: transform; }
