@@ -366,7 +366,6 @@ main {
 .button.primary { background: var(--forest); color: #fff; }
 .button.primary:hover {
   background: #5d4890;
-  box-shadow: 0 0 0 3px rgba(169, 200, 236, 0.55), 0 0.8rem 1.6rem rgba(75, 58, 117, 0.25);
 }
 .button.secondary {
   background: transparent;
@@ -537,5 +536,5 @@ footer {
     background: linear-gradient(180deg, rgba(253, 247, 251, 0.42), rgba(253, 247, 251, 0.7) 75%, var(--cream));
   }
 }
-.hero-text { text-shadow: 0 1px 14px rgba(253, 247, 251, 0.95), 0 0 3px rgba(253, 247, 251, 0.9); }
+.hero-text h1, .hero-text .subtitle, .hero-text .countdown { text-shadow: 0 1px 14px rgba(253, 247, 251, 0.95), 0 0 3px rgba(253, 247, 251, 0.9); }
 
