@@ -14,53 +14,75 @@
     <title>¡Te invito a mi cumpleaños!</title>
   </head>
   <body>
-    <header class="topbar">
-      <a class="brand" href="#inicio">🎣 <span id="brand"></span></a>
-      <nav aria-label="Secciones">
+    <header class="topbar" id="topbar">
+      <button
+        class="hamburger"
+        id="hamburger"
+        type="button"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="menu-panel"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <a class="brand" href="#inicio">🎂 <span id="brand"></span></a>
+      <nav class="topnav" aria-label="Secciones">
         <a href="#detalles">Detalles</a>
         <a href="#wishlist">Wishlist</a>
         <a href="#confirmar">Confirmar</a>
       </nav>
-      <a class="button small" href="#confirmar">Confirmar asistencia</a>
+      <a class="button small topbar-cta" href="#confirmar">Confirmar asistencia</a>
+      <nav class="menu-panel" id="menu-panel" aria-label="Menú" hidden>
+        <a href="#inicio">Inicio</a>
+        <a href="#detalles">Detalles</a>
+        <a href="#wishlist">Wishlist</a>
+        <a href="#confirmar">Confirmar asistencia</a>
+      </nav>
     </header>
 
     <main>
       <!-- Portada -->
       <section class="hero" id="inicio">
         <div class="hero-text">
-          <p class="eyebrow">★ Examen de Cazador · Edición cumpleaños</p>
+          <p class="eyebrow">Invitación de cumpleaños</p>
           <h1 id="title">¡Te invito a mi cumpleaños!</h1>
           <p class="subtitle" id="subtitle"></p>
           <div class="chips" id="hero-chips"></div>
           <div class="actions">
             <a class="button primary" href="#confirmar">Confirmar asistencia</a>
-            <a class="button secondary" href="#wishlist">Ver wishlist 🐙</a>
+            <a class="button secondary" href="#wishlist">Ver wishlist</a>
           </div>
           <p class="countdown" id="countdown" hidden></p>
         </div>
 
-        <div class="license" aria-label="Licencia de cazador de la celebración">
-          <div class="license-head">
-            <span>Licencia de Cazador</span>
-            <span class="license-star" aria-hidden="true">★</span>
+        <div class="license" aria-label="Licencia de cazador">
+          <div class="license-top">
+            <div class="license-logo">
+              <svg viewBox="0 0 200 120" role="img" aria-label="Símbolo de la licencia">
+                <path d="M25 10 L75 60 L25 110 L45 110 L85 68 L125 110 L145 110 L95 60 L145 10 L125 10 L85 52 L45 10 Z" fill="#111" transform="translate(-18 0)" />
+                <path d="M75 10 L125 60 L75 110 L95 110 L135 68 L175 110 L195 110 L145 60 L195 10 L175 10 L135 52 L95 10 Z" fill="#111" transform="translate(-18 0)" />
+                <path d="M100 28 L122 60 L100 92 L78 60 Z" fill="#c8102e" />
+              </svg>
+            </div>
+            <div class="license-stripes" aria-hidden="true"></div>
           </div>
-          <div class="license-body">
-            <div class="license-photo" aria-hidden="true">🎣</div>
-            <dl>
-              <div><dt>Cazador</dt><dd id="license-name"></dd></div>
-              <div><dt>Misión</dt><dd>Celebrar como corresponde</dd></div>
-              <div><dt>Fecha</dt><dd id="license-date"></dd></div>
-              <div><dt>Estado</dt><dd>Invitado/a confirmado/a por confirmar</dd></div>
-            </dl>
+          <div class="license-bottom">
+            <div class="license-name-box">
+              <span id="license-name"></span>
+              <span class="license-date" id="license-date"></span>
+            </div>
+            <p class="license-glyphs" aria-hidden="true">
+              エン卜メコ・チタレヲ・ワ<br />
+              ヨツヘヌルヲ・カタレソ・ツネ<br />
+              ナラムウヰノ・オクヤマ・ケフ
+            </p>
           </div>
-          <div class="barcode" aria-hidden="true"></div>
         </div>
       </section>
 
       <!-- Detalles -->
       <section class="section" id="detalles">
-        <p class="eyebrow">Fase 1 · La misión</p>
-        <h2>Todo lo que necesitas saber</h2>
+        <h2>Detalles</h2>
         <p class="description" id="description"></p>
         <div class="details">
           <article class="card">
@@ -80,7 +102,7 @@
             <strong id="arrival"></strong>
           </article>
           <article class="card note-card">
-            <span class="icon" aria-hidden="true">🐙</span>
+            <span class="icon" aria-hidden="true">📝</span>
             <span class="label">Nota</span>
             <strong id="note"></strong>
           </article>
@@ -89,7 +111,6 @@
 
       <!-- Wishlist -->
       <section class="section" id="wishlist">
-        <p class="eyebrow">Fase 2 · Tesoros</p>
         <h2>Wishlist</h2>
         <p class="description" id="wishlist-intro"></p>
         <div class="wishlist" id="wishlist-items"></div>
@@ -98,11 +119,10 @@
       <!-- Confirmación -->
       <section class="section confirm" id="confirmar">
         <div>
-          <p class="eyebrow">Fase final · Confirmación</p>
-          <h2>¿Vienes a celebrar?</h2>
+          <h2>Confirmar asistencia</h2>
           <p class="description">
-            Déjame tu nombre y te llevamos a WhatsApp con el mensaje listo para enviar.
-            Sin formularios eternos, como un buen examen: directo al grano.
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+            incididunt ut labore et dolore magna aliqua.
           </p>
         </div>
         <form class="rsvp" id="rsvp-form">

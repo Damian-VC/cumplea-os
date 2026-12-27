@@ -8,9 +8,9 @@ const invitacion = {
   anfitrion: 'Damián',
   titulo: '¡Te invito a mi cumpleaños!',
   bajada:
-    'Se viene una noche de buena comida, buena música y mejor compañía. Trae tu aura en modo celebración.',
+    'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
   descripcion:
-    'La misión es simple: juntarnos a comer, tomar algo rico y pasarla bien hasta tarde. Sin formalidades ni dress code estricto; ven cómodo/a y con hambre.',
+    'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.',
   fechaTexto: 'Sábado 20 de febrero de 2027 · 21:00 a 02:00 hrs',
   lugarTexto: 'Quincho Los Aromos, Av. Los Aromos 1234, Ñuñoa',
   horaLlegada: '20:30 hrs (para partir puntuales)',
@@ -20,20 +20,20 @@ const invitacion = {
   // Número de WhatsApp con código de país, solo dígitos.
   whatsapp: '56995507262',
   wishlistIntro:
-    'Tu presencia es el mejor regalo, pero si quieres traer algo, estos tesoros me harían muy feliz. Toca «Quiero regalar esto» y me avisas por WhatsApp para no repetir.',
+    'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Toca «Quiero regalar esto» y me avisas por WhatsApp para no repetir.',
   wishlist: [
     {
-      nombre: 'Un tomo de Hunter x Hunter',
-      detalle: 'Cualquiera que no tenga; si es de la saga de las Hormigas Quimera, mejor.',
-      precio: '$8.000 – $12.000',
+      nombre: 'Un libro que te haya gustado',
+      detalle: 'Con una dedicatoria en la primera página, mejor todavía.',
+      precio: 'Libre',
       emoji: '📚',
       url: '',
     },
     {
-      nombre: 'Una figura de Gon o Ikalgo',
-      detalle: 'Pequeña, para el escritorio. Ikalgo tiene puntos extra.',
+      nombre: 'Una figura coleccionable',
+      detalle: 'Pequeña, para el escritorio.',
       precio: '$15.000 – $30.000',
-      emoji: '🐙',
+      emoji: '🧸',
       url: '',
     },
     {
@@ -174,7 +174,7 @@ if (invitacion.fechaISO) {
     const days = Math.floor(diff / 86_400_000);
     const hours = Math.floor(diff / 3_600_000) % 24;
     const minutes = Math.floor(diff / 60_000) % 60;
-    countdown.textContent = `⏳ Faltan ${days} días, ${hours} h y ${minutes} min para la misión`;
+    countdown.textContent = `⏳ Faltan ${days} días, ${hours} h y ${minutes} min para la celebración`;
   };
   countdown.hidden = false;
   tick();
@@ -213,3 +213,31 @@ document.getElementById('rsvp-form').addEventListener('submit', (event) => {
   if (extra) lines.push(extra);
   window.open(whatsappUrl(lines.join('\n')), '_blank', 'noreferrer');
 });
+
+
+// Menú: al hacer scroll, la barra se reduce a una hamburguesa a la izquierda
+const topbar = document.getElementById('topbar');
+const hamburger = document.getElementById('hamburger');
+const menuPanel = document.getElementById('menu-panel');
+
+const closeMenu = () => {
+  menuPanel.hidden = true;
+  hamburger.setAttribute('aria-expanded', 'false');
+  hamburger.setAttribute('aria-label', 'Abrir menú');
+};
+
+hamburger.addEventListener('click', () => {
+  const opening = menuPanel.hidden;
+  menuPanel.hidden = !opening;
+  hamburger.setAttribute('aria-expanded', String(opening));
+  hamburger.setAttribute('aria-label', opening ? 'Cerrar menú' : 'Abrir menú');
+});
+menuPanel.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+
+const onScroll = () => {
+  const scrolled = window.scrollY > 80;
+  topbar.classList.toggle('scrolled', scrolled);
+  if (!scrolled) closeMenu();
+};
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
