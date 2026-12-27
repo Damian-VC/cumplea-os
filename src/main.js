@@ -110,12 +110,24 @@ const collageImages = [
   'https://raw.githubusercontent.com/Damian-VC/cumplea-os/main/assets/mascotas/WhatsApp%20Image%202026-12-27%20at%2012.26.20.jpeg',
 ];
 const collageEl = document.getElementById('hero-collage');
-for (const src of collageImages) {
-  const img = document.createElement('img');
-  img.src = src;
-  img.alt = '';
-  img.loading = 'lazy';
-  collageEl.append(img);
+// 4 filas que se desplazan en direcciones alternadas; entre todas
+// pasan las 28 fotos. Cada fila se duplica para el loop continuo.
+const ROWS = 4;
+for (let r = 0; r < ROWS; r++) {
+  const row = document.createElement('div');
+  row.className = 'collage-row' + (r % 2 ? ' reverse' : '');
+  const track = document.createElement('div');
+  track.className = 'collage-track';
+  const mine = collageImages.filter((_, i) => i % ROWS === r);
+  for (const src of [...mine, ...mine]) {
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = '';
+    img.loading = 'lazy';
+    track.append(img);
+  }
+  row.append(track);
+  collageEl.append(row);
 }
 
 const chipsEl = document.getElementById('hero-chips');
