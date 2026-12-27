@@ -1,5 +1,5 @@
 // Cliente mínimo de Upstash Redis vía REST (sin dependencias).
-// Las credenciales llegan como variables de entorno desde Vercel.
+// Las credenciales llegan como variables de entorno desde Vercel (Upstash).
 const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
 
