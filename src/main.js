@@ -2,21 +2,21 @@ import './style.css';
 
 // ============================================================
 // Edita estos datos para personalizar la invitación.
-// Los datos actuales son ficticios, para pruebas.
+// Fecha, lugar y nombre reales; wishlist aún de ejemplo.
 // ============================================================
 const invitacion = {
-  anfitrion: 'Damián',
+  anfitrion: 'Vanessa',
   titulo: '¡Te invito a mi cumpleaños!',
   bajada:
     'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
   descripcion:
     'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.',
-  fechaTexto: 'Sábado 20 de febrero de 2027 · 21:00 a 02:00 hrs',
-  lugarTexto: 'Quincho Los Aromos, Av. Los Aromos 1234, Ñuñoa',
-  horaLlegada: '20:30 hrs (para partir puntuales)',
+  fechaTexto: 'Viernes 29 de enero de 2027 · desde las 20:00 hrs',
+  lugarTexto: 'Sala multiuso de la Torre A, Arcadia 1431, San Miguel',
+  horaLlegada: 'Desde las 20:00 hrs',
   nota: 'Si traes acompañante, avísame al confirmar para organizar los cupos y la comida.',
-  fechaISO: '2027-02-20T21:00:00-03:00',
-  mapsUrl: '',
+  fechaISO: '2027-01-29T20:00:00-03:00',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Arcadia+1431%2C+San+Miguel',
   // Número de WhatsApp con código de país, solo dígitos.
   whatsapp: '56995507262',
   wishlistIntro:
@@ -74,7 +74,7 @@ setText('place', invitacion.lugarTexto);
 setText('arrival', invitacion.horaLlegada);
 setText('note', invitacion.nota);
 setText('wishlist-intro', invitacion.wishlistIntro);
-setText('footer', `Con cariño, ${invitacion.anfitrion} · Datos de prueba, por ahora`);
+setText('footer', `Con cariño, ${invitacion.anfitrion}`);
 document.title = invitacion.titulo;
 
 const chipsEl = document.getElementById('hero-chips');
