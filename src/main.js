@@ -221,6 +221,15 @@ plusOneCheckbox.addEventListener('change', () => {
 });
 
 const hint = document.getElementById('rsvp-hint');
+const isAdmin = new URLSearchParams(location.search).has('admin');
+const adminKey = () => {
+  let key = sessionStorage.getItem('adminKey');
+  if (!key) {
+    key = window.prompt('Clave de administración') || '';
+    sessionStorage.setItem('adminKey', key);
+  }
+  return key;
+};
 const showHint = (text) => { hint.textContent = text; hint.hidden = false; };
 
 async function loadRsvp() {
@@ -233,6 +242,21 @@ async function loadRsvp() {
     for (const person of list) {
       const li = document.createElement('li');
       li.textContent = person.name + (person.plusOne ? ' +1' : '');
+      if (isAdmin) {
+        const del = document.createElement('button');
+        del.className = 'admin-del';
+        del.textContent = '✕';
+        del.title = 'Borrar confirmación';
+        del.addEventListener('click', async () => {
+          await fetch('/api/rsvp', {
+            method: 'DELETE',
+            headers: { 'Content-Type': 'application/json', 'x-admin-key': adminKey() },
+            body: JSON.stringify({ name: person.name }),
+          });
+          loadRsvp();
+        });
+        li.append(del);
+      }
       ul.append(li);
     }
     document.getElementById('rsvp-empty').hidden = list.length > 0;
@@ -280,6 +304,20 @@ async function loadReservations() {
       if (reserved.includes(btn.dataset.reserve)) {
         btn.textContent = 'Reservado ✓';
         btn.disabled = true;
+        if (isAdmin && !btn.parentElement.querySelector('.admin-release')) {
+          const rel = document.createElement('button');
+          rel.className = 'button secondary gift-button admin-release';
+          rel.textContent = 'Liberar reserva (admin)';
+          rel.addEventListener('click', async () => {
+            await fetch('/api/reserve', {
+              method: 'DELETE',
+              headers: { 'Content-Type': 'application/json', 'x-admin-key': adminKey() },
+              body: JSON.stringify({ itemId: btn.dataset.reserve }),
+            });
+            location.reload();
+          });
+          btn.after(rel);
+        }
       }
     });
   } catch { /* sin conexión: quedan como disponibles */ }
