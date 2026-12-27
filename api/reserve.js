@@ -1,3 +1,4 @@
+// Reservas de la wishlist (ADMIN_KEY o código liberan)
 import { redis, redisConfigured, clean, rateLimit, sendJson } from './_redis.js';
 
 const HASH = 'wishlist:reservas';
