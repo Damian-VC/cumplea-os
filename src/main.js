@@ -261,15 +261,6 @@ async function loadRsvp() {
           }
           loadRsvp();
 
-const rsvpToggle = document.getElementById('rsvp-toggle');
-const rsvpPanel = document.getElementById('rsvp-panel');
-const setRsvpOpen = (open) => {
-  rsvpPanel.hidden = !open;
-  rsvpToggle.setAttribute('aria-expanded', String(open));
-  rsvpToggle.classList.toggle('open', open);
-};
-rsvpToggle.addEventListener('click', () => setRsvpOpen(rsvpPanel.hidden));
-if (isAdmin) setRsvpOpen(true);
         });
         li.append(del);
       }
@@ -280,6 +271,16 @@ if (isAdmin) setRsvpOpen(true);
   } catch { /* sin conexión: la lista queda vacía */ }
 }
 loadRsvp();
+
+const rsvpToggle = document.getElementById('rsvp-toggle');
+const rsvpPanel = document.getElementById('rsvp-panel');
+const setRsvpOpen = (open) => {
+  rsvpPanel.hidden = !open;
+  rsvpToggle.setAttribute('aria-expanded', String(open));
+  rsvpToggle.classList.toggle('open', open);
+};
+rsvpToggle.addEventListener('click', () => setRsvpOpen(rsvpPanel.hidden));
+if (isAdmin) setRsvpOpen(true);
 
 document.getElementById('rsvp-form').addEventListener('submit', async (event) => {
   event.preventDefault();
