@@ -28,15 +28,15 @@
       <a class="brand" href="#inicio">🎂 <span id="brand"></span></a>
       <nav class="topnav" aria-label="Secciones">
         <a href="#detalles">Detalles</a>
-        <a href="#wishlist">Wishlist</a>
         <a href="#confirmar">Confirmar</a>
+        <a href="#wishlist">Wishlist</a>
       </nav>
       <a class="button small topbar-cta" href="#confirmar">Confirmar asistencia</a>
       <nav class="menu-panel" id="menu-panel" aria-label="Menú" hidden>
         <a href="#inicio">Inicio</a>
         <a href="#detalles">Detalles</a>
-        <a href="#wishlist">Wishlist</a>
         <a href="#confirmar">Confirmar asistencia</a>
+        <a href="#wishlist">Wishlist</a>
       </nav>
     </header>
 
@@ -55,27 +55,16 @@
           <p class="countdown" id="countdown" hidden></p>
         </div>
 
-        <div class="license" aria-label="Licencia de cazador">
+        <div class="license" aria-hidden="true">
           <div class="license-top">
-            <div class="license-logo">
-              <svg viewBox="0 0 200 120" role="img" aria-label="Símbolo de la licencia">
-                <path d="M25 10 L75 60 L25 110 L45 110 L85 68 L125 110 L145 110 L95 60 L145 10 L125 10 L85 52 L45 10 Z" fill="#111" transform="translate(-18 0)" />
-                <path d="M75 10 L125 60 L75 110 L95 110 L135 68 L175 110 L195 110 L145 60 L195 10 L175 10 L135 52 L95 10 Z" fill="#111" transform="translate(-18 0)" />
-                <path d="M100 28 L122 60 L100 92 L78 60 Z" fill="#c8102e" />
-              </svg>
-            </div>
-            <div class="license-stripes" aria-hidden="true"></div>
+            <div class="license-logo"></div>
+            <div class="license-stripes"></div>
           </div>
           <div class="license-bottom">
-            <div class="license-name-box">
-              <span id="license-name"></span>
-              <span class="license-date" id="license-date"></span>
+            <div class="license-name-box"></div>
+            <div class="license-lines">
+              <span></span><span></span><span></span>
             </div>
-            <p class="license-glyphs" aria-hidden="true">
-              エン卜メコ・チタレヲ・ワ<br />
-              ヨツヘヌルヲ・カタレソ・ツネ<br />
-              ナラムウヰノ・オクヤマ・ケフ
-            </p>
           </div>
         </div>
       </section>
@@ -107,13 +96,6 @@
             <strong id="note"></strong>
           </article>
         </div>
-      </section>
-
-      <!-- Wishlist -->
-      <section class="section" id="wishlist">
-        <h2>Wishlist</h2>
-        <p class="description" id="wishlist-intro"></p>
-        <div class="wishlist" id="wishlist-items"></div>
       </section>
 
       <!-- Confirmación -->
@@ -148,6 +130,13 @@
           <p class="hint" id="rsvp-hint" hidden></p>
         </form>
       </section>
+      <!-- Wishlist -->
+      <section class="section" id="wishlist">
+        <h2>Wishlist</h2>
+        <p class="description" id="wishlist-intro"></p>
+        <div class="wishlist" id="wishlist-items"></div>
+      </section>
+
     </main>
 
     <footer>

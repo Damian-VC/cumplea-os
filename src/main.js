@@ -20,47 +20,41 @@ const invitacion = {
   // Número de WhatsApp con código de país, solo dígitos.
   whatsapp: '56995507262',
   wishlistIntro:
-    'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Toca «Quiero regalar esto» y me avisas por WhatsApp para no repetir.',
+    'Si no sabes qué regalarme y puedes hacerlo, estas cosas me podrían gustar.',
   wishlist: [
     {
       nombre: 'Un libro que te haya gustado',
       detalle: 'Con una dedicatoria en la primera página, mejor todavía.',
-      precio: 'Libre',
       emoji: '📚',
-      url: '',
+      url: 'https://www.buscalibre.cl/libros/search?q=manga',
     },
     {
       nombre: 'Una figura coleccionable',
       detalle: 'Pequeña, para el escritorio.',
-      precio: '$15.000 – $30.000',
       emoji: '🧸',
-      url: '',
+      url: 'https://listado.mercadolibre.cl/figura-coleccionable',
     },
     {
       nombre: 'Una planta para la casa',
       detalle: 'De interior y fácil de cuidar, por favor.',
-      precio: '$10.000 – $20.000',
       emoji: '🪴',
-      url: '',
+      url: 'https://www.sodimac.cl/sodimac-cl/search?Ntt=planta%20interior',
     },
     {
       nombre: 'Gift card de librería o café',
       detalle: 'Para gastarla pensando en ti.',
-      precio: 'Desde $10.000',
       emoji: '🎁',
-      url: '',
+      url: 'https://www.buscalibre.cl/',
     },
     {
-      nombre: 'Un juego de mesa',
+      nombre: 'Juegos de mesa',
       detalle: 'Para las próximas juntas. Si es para hartos jugadores, mejor.',
-      precio: '$15.000 – $30.000',
       emoji: '🎲',
       url: '',
     },
     {
       nombre: 'Algo rico para compartir',
       detalle: 'Un vino, chocolates o lo que se te ocurra para la mesa.',
-      precio: 'Libre',
       emoji: '🍷',
       url: '',
     },
@@ -80,8 +74,6 @@ setText('place', invitacion.lugarTexto);
 setText('arrival', invitacion.horaLlegada);
 setText('note', invitacion.nota);
 setText('wishlist-intro', invitacion.wishlistIntro);
-setText('license-name', invitacion.anfitrion);
-setText('license-date', invitacion.fechaTexto.split('·')[0].trim());
 setText('footer', `Con cariño, ${invitacion.anfitrion} · Datos de prueba, por ahora`);
 document.title = invitacion.titulo;
 
@@ -124,37 +116,13 @@ for (const item of invitacion.wishlist) {
     card.append(detail);
   }
 
-  const meta = document.createElement('div');
-  meta.className = 'gift-meta';
-  const tag = document.createElement('span');
-  tag.className = 'tag';
-  tag.textContent = 'Disponible';
-  meta.append(tag);
-  if (item.precio) {
-    const price = document.createElement('span');
-    price.className = 'price';
-    price.textContent = item.precio;
-    meta.append(price);
-  }
-  card.append(meta);
-
-  const claim = document.createElement('button');
-  claim.className = 'button primary';
-  claim.type = 'button';
-  claim.textContent = 'Quiero regalar esto';
-  claim.addEventListener('click', () => {
-    const message = `¡Hola ${invitacion.anfitrion}! Quiero regalarte «${item.nombre}» para tu cumpleaños.`;
-    window.open(whatsappUrl(message), '_blank', 'noreferrer');
-  });
-  card.append(claim);
-
   if (item.url) {
     const link = document.createElement('a');
-    link.className = 'gift-link';
+    link.className = 'button primary gift-button';
     link.href = item.url;
     link.target = '_blank';
     link.rel = 'noreferrer';
-    link.textContent = 'Ver idea';
+    link.textContent = 'Ver ↗';
     card.append(link);
   }
 

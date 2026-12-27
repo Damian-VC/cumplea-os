@@ -150,19 +150,15 @@ main {
 
 .license-logo {
   background: #fff;
-  padding: 0.9rem 1.2rem;
+  min-height: 9.5rem;
 }
-.license-logo svg { display: block; width: 100%; height: auto; }
 
 .license-stripes {
-  height: 3.4rem;
+  height: 3.6rem;
   background:
-    repeating-linear-gradient(90deg, #111 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(90deg, #111 0 1.5px, transparent 1.5px 6px) left center / 30% 100% no-repeat,
+    repeating-linear-gradient(90deg, #111 0 1.5px, transparent 1.5px 6px) right center / 30% 100% no-repeat,
     #fff;
-  background-size: 38% 100%, 100% 100%;
-  background-repeat: no-repeat;
-  background-position: left center, center;
-  box-shadow: inset -6rem 0 3rem -2rem #fff;
 }
 
 .license-bottom {
@@ -171,34 +167,23 @@ main {
 }
 
 .license-name-box {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
-  padding: 0.7rem 1rem;
+  height: 2.9rem;
   border: 2px solid #2b3a42;
   background: rgba(255, 255, 255, 0.35);
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #1d2b33;
-}
-.license-date {
-  font-size: 0.78rem;
-  letter-spacing: 0.06em;
-  text-transform: none;
-  font-weight: 700;
-  text-align: right;
 }
 
-.license-glyphs {
-  margin: 1rem 0 0;
-  font-size: 0.95rem;
-  line-height: 1.9;
-  letter-spacing: 0.18em;
-  color: #24363f;
-  opacity: 0.85;
+.license-lines {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1.3rem;
 }
+.license-lines span {
+  height: 0.55rem;
+  border-radius: 999px;
+  background: rgba(36, 54, 63, 0.35);
+}
+.license-lines span:nth-child(2) { width: 82%; }
+.license-lines span:nth-child(3) { width: 64%; }
 
 /* Secciones */
 .section { padding: 4rem 0; scroll-margin-top: 5.5rem; }
@@ -473,3 +458,5 @@ footer {
   .hamburger { display: flex; }
   .brand { margin-right: 0; margin-left: auto; }
 }
+
+.gift-button { justify-self: start; margin-top: 0.4rem; }
