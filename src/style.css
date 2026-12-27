@@ -466,10 +466,14 @@ footer {
 /* Collage/mosaico de fondo en la portada */
 .hero-collage {
   position: absolute;
-  inset: -1rem -50vw;
+  top: -1rem;
+  bottom: -1rem;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
   z-index: -2;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   grid-template-rows: repeat(4, 1fr);
   gap: 4px;
   overflow: hidden;
@@ -483,13 +487,17 @@ footer {
 .hero::before {
   content: '';
   position: absolute;
-  inset: -1rem -50vw;
+  top: -1rem;
+  bottom: -1rem;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
   z-index: -1;
   background: linear-gradient(180deg, rgba(248, 245, 236, 0.55), rgba(248, 245, 236, 0.82) 70%, var(--bg));
   pointer-events: none;
 }
 @media (max-width: 720px) {
-  .hero-collage { grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); grid-template-rows: repeat(6, 1fr); }
+  .hero-collage { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); grid-template-rows: repeat(7, 1fr); }
 }
 
 .hero .eyebrow {
