@@ -5,87 +5,110 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Invitación de cumpleaños" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500..900;1,500..900&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <title>¡Te invito a mi cumpleaños!</title>
   </head>
   <body>
-    <canvas id="confetti" aria-hidden="true"></canvas>
-
-    <header class="hero">
-      <p class="eyebrow" id="eyebrow">Una noche para celebrar</p>
-      <h1 id="title">¡Te invito a mi cumpleaños!</h1>
-      <p class="subtitle" id="subtitle"></p>
-      <p class="hero-meta" id="hero-meta"></p>
-      <div class="actions">
-        <a class="button primary" href="#confirmar">Confirmar asistencia</a>
-        <a class="button" href="#wishlist">Ver wishlist</a>
-        <button class="button ghost" id="celebrate" type="button">¡A celebrar!</button>
+    <!-- Escena 1 · Portada -->
+    <section class="scene cover" id="escena-1" aria-label="Escena 1 de 4: Portada">
+      <div class="collage" aria-hidden="true"></div>
+      <div class="cover-content">
+        <p class="eyebrow light" id="eyebrow">Una noche para celebrar</p>
+        <h1><span id="title-line-1">¡Te invito a</span><span class="pink" id="title-line-2">mi cumpleaños!</span></h1>
+        <p class="cover-meta" id="hero-meta"></p>
       </div>
-      <p class="countdown" id="countdown" hidden></p>
-    </header>
+      <div class="cover-cutout" aria-hidden="true">🎂</div>
+    </section>
 
-    <main>
-      <section class="section" id="detalles">
-        <h2>La celebración</h2>
+    <!-- Escena 2 · Detalles -->
+    <section class="scene light-scene" id="escena-2" aria-label="Escena 2 de 4: Detalles">
+      <div class="scene-inner">
+        <h2>Una noche<br /><span class="pink">para celebrar</span></h2>
         <p class="description" id="description"></p>
         <div class="details">
           <div class="card">
+            <span class="icon" aria-hidden="true">🗓️</span>
             <span class="label">Cuándo</span>
             <strong id="date">Por confirmar</strong>
           </div>
           <div class="card">
+            <span class="icon" aria-hidden="true">📍</span>
             <span class="label">Dónde</span>
             <strong id="place">Por confirmar</strong>
             <a id="maps" href="#" target="_blank" rel="noreferrer" hidden>Cómo llegar</a>
           </div>
           <div class="card">
+            <span class="icon" aria-hidden="true">🕘</span>
             <span class="label">Hora de llegada</span>
             <strong id="arrival">Por confirmar</strong>
           </div>
-          <div class="card">
-            <span class="label">Nota</span>
-            <strong id="note">—</strong>
-          </div>
         </div>
-      </section>
+        <div class="note-strip">
+          <span class="label">Nota</span>
+          <p id="note"></p>
+        </div>
+        <p class="countdown" id="countdown" hidden></p>
+      </div>
+    </section>
 
-      <section class="section" id="wishlist">
-        <h2>Wishlist</h2>
-        <p class="description" id="wishlist-intro"></p>
-        <div class="wishlist" id="wishlist-items"></div>
-      </section>
-
-      <section class="section" id="confirmar">
-        <h2>Confirmar asistencia</h2>
+    <!-- Escena 3 · Confirmación -->
+    <section class="scene light-scene" id="escena-3" aria-label="Escena 3 de 4: Confirmación">
+      <div class="scene-inner narrow center">
+        <h2>¿Vienes a<br /><span class="pink">celebrar?</span></h2>
         <p class="description">
-          Completa tus datos y te llevamos a WhatsApp con el mensaje listo para enviar.
+          Confírmame tu asistencia y te llevamos a WhatsApp con el mensaje listo para enviar.
         </p>
         <form class="rsvp" id="rsvp-form">
-          <label>
-            Tu nombre
-            <input id="rsvp-name" type="text" autocomplete="name" placeholder="Ej: Ana Pérez" />
+          <input id="rsvp-name" type="text" autocomplete="name" placeholder="Tu nombre" aria-label="Tu nombre" />
+          <label class="checkbox">
+            <input id="rsvp-plus-one" type="checkbox" />
+            Voy con +1
           </label>
-          <label>
-            ¿Vienes con alguien más?
-            <select id="rsvp-guests">
-              <option value="Voy solo/a">Voy solo/a</option>
-              <option value="Voy con 1 acompañante">Voy con 1 acompañante</option>
-              <option value="Voy con 2 acompañantes">Voy con 2 acompañantes</option>
-              <option value="Voy con 3 o más acompañantes">Voy con 3 o más acompañantes</option>
-            </select>
-          </label>
-          <label>
-            Algo que quieras avisar (opcional)
-            <input id="rsvp-extra" type="text" placeholder="Ej: llego un poco más tarde" />
-          </label>
-          <button class="button primary" type="submit">Confirmar por WhatsApp</button>
+          <input
+            id="rsvp-plus-one-name"
+            type="text"
+            placeholder="Nombre de tu +1"
+            aria-label="Nombre de tu +1"
+            hidden
+          />
+          <input
+            id="rsvp-extra"
+            type="text"
+            placeholder="Algo que quieras avisar (opcional)"
+            aria-label="Algo que quieras avisar"
+          />
+          <button class="button primary wide" type="submit">Confirmar asistencia</button>
           <p class="hint" id="rsvp-hint" hidden></p>
         </form>
-      </section>
-    </main>
+      </div>
+    </section>
 
-    <footer>
-      <p id="footer"></p>
-    </footer>
+    <!-- Escena 4 · Wishlist -->
+    <section class="scene light-scene" id="escena-4" aria-label="Escena 4 de 4: Wishlist">
+      <div class="scene-inner">
+        <p class="eyebrow">Wishlist</p>
+        <h2>Ideas de <span class="pink">regalo</span></h2>
+        <p class="description" id="wishlist-intro"></p>
+        <div class="wishlist" id="wishlist-items"></div>
+        <div class="pagination">
+          <button class="button ghost-dark" id="wishlist-prev" type="button">← Anterior</button>
+          <span id="wishlist-page"></span>
+          <button class="button ghost-dark" id="wishlist-next" type="button">Siguiente →</button>
+        </div>
+        <p class="footer-note" id="footer"></p>
+      </div>
+    </section>
+
+    <nav class="scene-nav" aria-label="Navegación de la invitación">
+      <button class="button ghost" id="nav-prev" type="button" hidden>← Atrás</button>
+      <button class="button primary" id="nav-next" type="button">Ver la invitación →</button>
+    </nav>
+    <div class="dots" id="dots" aria-hidden="true"></div>
 
     <script type="module" src="/src/main.js"></script>
   </body>
