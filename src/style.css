@@ -557,3 +557,13 @@ footer {
   margin-left: 0.5rem; border: none; background: none; cursor: pointer;
   color: var(--forest); font-weight: 800;
 }
+
+.rsvp-toggle {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  padding: 0.7rem 1.2rem; border-radius: 999px; cursor: pointer;
+  border: 1.5px solid var(--line); background: #fff;
+  font: inherit; font-weight: 800; color: var(--forest);
+}
+.rsvp-toggle:hover { border-color: var(--amber); }
+.rsvp-chevron { transition: transform 0.2s ease; }
+.rsvp-toggle.open .rsvp-chevron { transform: rotate(180deg); }

@@ -260,12 +260,23 @@ async function loadRsvp() {
             window.alert('No se pudo borrar, inténtalo de nuevo.');
           }
           loadRsvp();
+
+const rsvpToggle = document.getElementById('rsvp-toggle');
+const rsvpPanel = document.getElementById('rsvp-panel');
+const setRsvpOpen = (open) => {
+  rsvpPanel.hidden = !open;
+  rsvpToggle.setAttribute('aria-expanded', String(open));
+  rsvpToggle.classList.toggle('open', open);
+};
+rsvpToggle.addEventListener('click', () => setRsvpOpen(rsvpPanel.hidden));
+if (isAdmin) setRsvpOpen(true);
         });
         li.append(del);
       }
       ul.append(li);
     }
     document.getElementById('rsvp-empty').hidden = list.length > 0;
+    document.getElementById('rsvp-count').textContent = list.length ? `(${list.length})` : '';
   } catch { /* sin conexión: la lista queda vacía */ }
 }
 loadRsvp();
@@ -290,6 +301,7 @@ document.getElementById('rsvp-form').addEventListener('submit', async (event) =>
     showHint('¡Listo! Tu asistencia quedó confirmada 🎉');
     event.target.reset();
     plusOneName.hidden = true;
+    setRsvpOpen(true);
     loadRsvp();
   } else if (res?.status === 409) {
     showHint('Ese nombre ya está en la lista de confirmados.');

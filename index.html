@@ -126,9 +126,13 @@
           <p class="hint" id="rsvp-hint" hidden></p>
         </form>
         <div class="rsvp-list-wrap">
-          <h3>Ya confirmaron</h3>
-          <ul class="rsvp-list" id="rsvp-list"></ul>
-          <p class="description" id="rsvp-empty">Todavía nadie confirma. ¡Sé la primera persona!</p>
+          <button class="rsvp-toggle" id="rsvp-toggle" type="button" aria-expanded="false" aria-controls="rsvp-panel">
+            Mira quiénes confirmaron <span id="rsvp-count"></span> <span class="rsvp-chevron" aria-hidden="true">▾</span>
+          </button>
+          <div id="rsvp-panel" hidden>
+            <ul class="rsvp-list" id="rsvp-list"></ul>
+            <p class="description" id="rsvp-empty">Todavía nadie confirma. ¡Sé la primera persona!</p>
+          </div>
         </div>
       </section>
       <!-- Wishlist -->
