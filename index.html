@@ -121,9 +121,15 @@
             placeholder="Algo que quieras avisar (opcional)"
             aria-label="Algo que quieras avisar"
           />
-          <button class="button primary wide" type="submit">Confirmar por WhatsApp</button>
+          <input id="rsvp-website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" />
+          <button class="button primary wide" type="submit">Confirmar asistencia</button>
           <p class="hint" id="rsvp-hint" hidden></p>
         </form>
+        <div class="rsvp-list-wrap">
+          <h3>Ya confirmaron</h3>
+          <ul class="rsvp-list" id="rsvp-list"></ul>
+          <p class="description" id="rsvp-empty">Todavía nadie confirma. ¡Sé la primera persona!</p>
+        </div>
       </section>
       <!-- Wishlist -->
       <section class="section" id="wishlist">

@@ -17,8 +17,6 @@ const invitacion = {
   nota: 'Si traes acompañante, avísame al confirmar para organizar los cupos y la comida.',
   fechaISO: '2027-01-29T20:00:00-03:00',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Arcadia+1431%2C+San+Miguel',
-  // Número de WhatsApp con código de país, solo dígitos.
-  whatsapp: '56995507262',
   wishlistIntro:
     'Si no sabes qué regalarme y puedes hacerlo, estas cosas me podrían gustar.',
   wishlist: [
@@ -152,12 +150,9 @@ if (invitacion.mapsUrl) {
   maps.hidden = false;
 }
 
-const whatsappUrl = (message) =>
-  `https://wa.me/${invitacion.whatsapp}?text=${encodeURIComponent(message)}`;
-
 // Wishlist completa, sin paginación
 const wishlistEl = document.getElementById('wishlist-items');
-for (const item of invitacion.wishlist) {
+invitacion.wishlist.forEach((item, index) => {
   const card = document.createElement('article');
   card.className = 'gift';
 
@@ -187,8 +182,15 @@ for (const item of invitacion.wishlist) {
     card.append(link);
   }
 
+  const reserveBtn = document.createElement('button');
+  reserveBtn.className = 'button secondary gift-button';
+  reserveBtn.type = 'button';
+  reserveBtn.textContent = 'Reservar';
+  reserveBtn.dataset.reserve = String(index);
+  card.append(reserveBtn);
+
   wishlistEl.append(card);
-}
+});
 
 // Cuenta regresiva
 if (invitacion.fechaISO) {
@@ -210,7 +212,7 @@ if (invitacion.fechaISO) {
   setInterval(tick, 60_000);
 }
 
-// Confirmación por WhatsApp con mensaje prediseñado
+// Confirmación de asistencia en la página (API + Redis)
 const plusOneCheckbox = document.getElementById('rsvp-plus-one');
 const plusOneName = document.getElementById('rsvp-plus-one-name');
 plusOneCheckbox.addEventListener('change', () => {
@@ -218,55 +220,93 @@ plusOneCheckbox.addEventListener('change', () => {
   if (plusOneCheckbox.checked) plusOneName.focus();
 });
 
-document.getElementById('rsvp-form').addEventListener('submit', (event) => {
+const hint = document.getElementById('rsvp-hint');
+const showHint = (text) => { hint.textContent = text; hint.hidden = false; };
+
+async function loadRsvp() {
+  try {
+    const res = await fetch('/api/rsvp');
+    if (!res.ok) return;
+    const { list } = await res.json();
+    const ul = document.getElementById('rsvp-list');
+    ul.innerHTML = '';
+    for (const person of list) {
+      const li = document.createElement('li');
+      li.textContent = person.name + (person.plusOne ? ' +1' : '');
+      ul.append(li);
+    }
+    document.getElementById('rsvp-empty').hidden = list.length > 0;
+  } catch { /* sin conexión: la lista queda vacía */ }
+}
+loadRsvp();
+
+document.getElementById('rsvp-form').addEventListener('submit', async (event) => {
   event.preventDefault();
-  const hint = document.getElementById('rsvp-hint');
   const name = document.getElementById('rsvp-name').value.trim();
-  if (!name) {
-    hint.textContent = 'Cuéntame tu nombre para confirmar.';
-    hint.hidden = false;
-    return;
-  }
+  if (!name) return showHint('Cuéntame tu nombre para confirmar.');
   hint.hidden = true;
-  const extra = document.getElementById('rsvp-extra').value.trim();
-  const lines = [
-    `¡Hola ${invitacion.anfitrion}! Soy ${name}.`,
-    'Confirmo mi asistencia a tu cumpleaños.',
-  ];
-  if (plusOneCheckbox.checked) {
-    const guest = plusOneName.value.trim();
-    lines.push(guest ? `Voy con +1: ${guest}.` : 'Voy con +1.');
+  const res = await fetch('/api/rsvp', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name,
+      plusOne: plusOneCheckbox.checked,
+      plusOneName: plusOneName.value,
+      extra: document.getElementById('rsvp-extra').value,
+      website: document.getElementById('rsvp-website').value,
+    }),
+  }).catch(() => null);
+  if (res?.status === 201) {
+    showHint('¡Listo! Tu asistencia quedó confirmada 🎉');
+    event.target.reset();
+    plusOneName.hidden = true;
+    loadRsvp();
+  } else if (res?.status === 409) {
+    showHint('Ese nombre ya está en la lista de confirmados.');
+  } else if (res?.status === 429) {
+    showHint('Demasiados intentos seguidos, espera un rato.');
   } else {
-    lines.push('Voy solo/a.');
+    showHint('No se pudo confirmar ahora, inténtalo de nuevo en un rato.');
   }
-  if (extra) lines.push(extra);
-  window.open(whatsappUrl(lines.join('\n')), '_blank', 'noreferrer');
 });
 
+// Reservas de la wishlist
+async function loadReservations() {
+  try {
+    const res = await fetch('/api/reserve');
+    if (!res.ok) return;
+    const { reserved } = await res.json();
+    document.querySelectorAll('[data-reserve]').forEach((btn) => {
+      if (reserved.includes(btn.dataset.reserve)) {
+        btn.textContent = 'Reservado ✓';
+        btn.disabled = true;
+      }
+    });
+  } catch { /* idem */ }
+}
+loadReservations();
 
-// Menú: al hacer scroll, la barra se reduce a una hamburguesa a la izquierda
-const topbar = document.getElementById('topbar');
-const hamburger = document.getElementById('hamburger');
-const menuPanel = document.getElementById('menu-panel');
-
-const closeMenu = () => {
-  menuPanel.hidden = true;
-  hamburger.setAttribute('aria-expanded', 'false');
-  hamburger.setAttribute('aria-label', 'Abrir menú');
-};
-
-hamburger.addEventListener('click', () => {
-  const opening = menuPanel.hidden;
-  menuPanel.hidden = !opening;
-  hamburger.setAttribute('aria-expanded', String(opening));
-  hamburger.setAttribute('aria-label', opening ? 'Cerrar menú' : 'Abrir menú');
+document.querySelectorAll('[data-reserve]').forEach((btn) => {
+  btn.addEventListener('click', async () => {
+    const name = window.prompt('¿A nombre de quién queda la reserva? (no se muestra en la página)');
+    if (!name?.trim()) return;
+    const res = await fetch('/api/reserve', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ itemId: btn.dataset.reserve, name }),
+    }).catch(() => null);
+    if (res?.status === 201) {
+      const { code } = await res.json();
+      btn.textContent = 'Reservado ✓';
+      btn.disabled = true;
+      window.alert(`¡Reservado! Tu código por si quieres liberar la reserva: ${code}`);
+    } else if (res?.status === 409) {
+      btn.textContent = 'Reservado ✓';
+      btn.disabled = true;
+      window.alert('Uy, alguien lo reservó justo antes que tú.');
+    } else {
+      window.alert('No se pudo reservar ahora, inténtalo de nuevo en un rato.');
+    }
+  });
 });
-menuPanel.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
 
-const onScroll = () => {
-  const scrolled = window.scrollY > 80;
-  topbar.classList.toggle('scrolled', scrolled);
-  if (!scrolled) closeMenu();
-};
-window.addEventListener('scroll', onScroll, { passive: true });
-onScroll();

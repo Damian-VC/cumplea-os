@@ -538,3 +538,11 @@ footer {
 }
 .hero-text h1, .hero-text .subtitle, .hero-text .countdown { text-shadow: 0 1px 14px rgba(253, 247, 251, 0.95), 0 0 3px rgba(253, 247, 251, 0.9); }
 
+
+.rsvp-list-wrap { margin-top: 1.5rem; }
+.rsvp-list { list-style: none; padding: 0; margin: 0.8rem 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.rsvp-list li {
+  padding: 0.45rem 0.95rem; border-radius: 999px;
+  background: var(--coral-soft); color: var(--forest); font-weight: 700;
+}
+.gift .button[disabled] { opacity: 0.55; cursor: default; transform: none; }
