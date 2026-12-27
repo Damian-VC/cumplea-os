@@ -109,25 +109,110 @@ const collageImages = [
   'https://raw.githubusercontent.com/Damian-VC/cumplea-os/main/assets/mascotas/WhatsApp%20Image%202026-12-27%20at%2012.26.20.jpeg',
 ];
 const collageEl = document.getElementById('hero-collage');
-// 3 filas que se desplazan en direcciones alternadas; entre todas
-// pasan las 28 fotos. Cada fila se duplica para el loop continuo.
-const ROWS = 3;
-for (let r = 0; r < ROWS; r++) {
-  const row = document.createElement('div');
-  row.className = 'collage-row' + (r % 2 ? ' reverse' : '');
-  const track = document.createElement('div');
-  track.className = 'collage-track';
-  const mine = collageImages.filter((_, i) => i % ROWS === r);
-  for (const src of [...mine, ...mine]) {
-    const img = document.createElement('img');
-    img.src = src;
-    img.alt = '';
-    img.loading = 'lazy';
-    track.append(img);
+// Carrusel de fondo: al cargar, las 28 fotos se mezclan y se reparten
+// entre las 3 filas. Mientras se mueve, la foto que sale de pantalla se
+// recicla al otro extremo con una imagen nueva al azar que no esté en
+// esa fila, así el recambio nunca se ve y ninguna fila repite fotos.
+const shuffle = (arr) => {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
   }
-  row.append(track);
-  collageEl.append(row);
-}
+  return a;
+};
+// Precargar todo para que ningún recambio entre en blanco.
+for (const src of collageImages) { const pre = new Image(); pre.src = src; }
+
+const ROWS = 3;
+const GAP = 4;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let collageRows = [];
+let collageRaf = null;
+let lastTime = null;
+
+const buildCollage = () => {
+  collageEl.innerHTML = '';
+  const dealt = shuffle(collageImages);
+  collageRows = [];
+  for (let r = 0; r < ROWS; r++) {
+    const row = document.createElement('div');
+    row.className = 'collage-row';
+    const track = document.createElement('div');
+    track.className = 'collage-track';
+    row.append(track);
+    collageEl.append(row);
+    collageRows.push({ row, track, base: dealt.filter((_, i) => i % ROWS === r),
+      dir: r % 2 ? 1 : -1, speed: [26, 34, 30][r], offset: 0, photos: [] });
+  }
+  // Con las filas ya en el DOM se conoce el alto y el ancho de cada foto.
+  for (const state of collageRows) {
+    const tileW = state.row.clientHeight * 0.75;
+    const slots = Math.max(state.base.length,
+      Math.ceil((window.innerWidth + tileW) / (tileW + GAP)) + 1);
+    const extra = shuffle(collageImages.filter((src) => !state.base.includes(src)));
+    state.photos = [...state.base, ...extra].slice(0, slots);
+    state.tileW = tileW;
+    for (const src of state.photos) {
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = '';
+      state.track.append(img);
+    }
+    state.offset = state.dir > 0
+      ? -(slots * (tileW + GAP) - window.innerWidth - tileW)
+      : -Math.random() * tileW;
+    state.track.style.transform = `translateX(${state.offset}px)`;
+  }
+};
+
+const recycle = (state, img) => {
+  const current = new Set(state.photos);
+  const candidates = collageImages.filter((src) => !current.has(src));
+  const next = candidates[Math.floor(Math.random() * candidates.length)];
+  state.photos[state.photos.indexOf(img.dataset.photo)] = next;
+  img.dataset.photo = next;
+  img.src = next;
+};
+
+const stepCollage = (time) => {
+  if (lastTime === null) lastTime = time;
+  const dt = Math.min((time - lastTime) / 1000, 0.05);
+  lastTime = time;
+  for (const state of collageRows) {
+    const step = state.tileW + GAP;
+    state.offset += state.dir * state.speed * dt;
+    if (state.dir < 0) {
+      while (state.offset <= -step) {
+        const img = state.track.firstElementChild;
+        img.dataset.photo = state.photos[0];
+        state.offset += step;
+        state.track.append(img);
+        state.photos.push(state.photos.shift());
+        recycle(state, img);
+      }
+    } else {
+      while (state.offset >= 0) {
+        const img = state.track.lastElementChild;
+        img.dataset.photo = state.photos[state.photos.length - 1];
+        state.offset -= step;
+        state.track.prepend(img);
+        state.photos.unshift(state.photos.pop());
+        recycle(state, img);
+      }
+    }
+    state.track.style.transform = `translateX(${state.offset}px)`;
+  }
+  collageRaf = requestAnimationFrame(stepCollage);
+};
+
+buildCollage();
+if (!reducedMotion) collageRaf = requestAnimationFrame(stepCollage);
+let resizeTimer = null;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(buildCollage, 250);
+});
 
 const chipsEl = document.getElementById('hero-chips');
 for (const chip of [invitacion.fechaTexto, invitacion.lugarTexto]) {
