@@ -77,6 +77,47 @@ setText('wishlist-intro', invitacion.wishlistIntro);
 setText('footer', `Con cariño, ${invitacion.anfitrion}`);
 document.title = invitacion.titulo;
 
+
+// Collage de fondo de la portada (imágenes de la carpeta assets del repo).
+const collageImages = [
+  'https://raw.githubusercontent.com/Damian-VC/cumplea-os/main/assets/mascotas/WhatsApp%20Image%202026-12-27%20at%2012.24.00.jpeg',
+  'https://raw.githubusercontent.com/Damian-VC/cumplea-os/main/assets/mascotas/WhatsApp%20Image%202026-12-27%20at%2012.24.06.jpeg',
+  'https://raw.githubusercontent.com/Damian-VC/cumplea-os/main/assets/mascotas/WhatsApp%20Image%202026-12-27%20at%2012.24.07.jpeg',
+  'https://raw.githubusercontent.com/Damian-VC/cumplea-os/main/assets/personales/WhatsApp%20Image%202026-12-27%20at%2012.26.34%20%281%29.jpeg',
+  'https://raw.githubusercontent.com/Damian-VC/cumplea-os/main/assets/mascotas/WhatsApp%20Image%202026-12-27%20at%2012.25.59.jpeg',
+  'https://raw.githubusercontent.com/Damian-VC/cumplea-os/main/assets/mascotas/WhatsApp%20Image%202026-12-27%20at%2012.26.00.jpeg',
+  'https://raw.githubusercontent.com/Damian-VC/cumplea-os/main/assets/mascotas/WhatsApp%20Image%202026-12-27%20at%2012.26.01%20%281%29.jpeg',
+  'https://raw.githubusercontent.com/Damian-VC/cumplea-os/main/assets/mascotas/WhatsApp%20Image%202026-12-27%20at%2012.26.01.jpeg',
+  'https://raw.githubusercontent.com/Damian-VC/cumplea-os/main/assets/personales/WhatsApp%20Image%202026-12-27%20at%2012.26.34.jpeg',
+  'https://raw.githubusercontent.com/Damian-VC/cumplea-os/main/assets/mascotas/WhatsApp%20Image%202026-12-27%20at%2012.26.02%20%281%29.jpeg',
+  'https://raw.githubusercontent.com/Damian-VC/cumplea-os/main/assets/mascotas/WhatsApp%20Image%202026-12-27%20at%2012.26.02.jpeg',
+  'https://raw.githubusercontent.com/Damian-VC/cumplea-os/main/assets/mascotas/WhatsApp%20Image%202026-12-27%20at%2012.26.03.jpeg',
+  'https://raw.githubusercontent.com/Damian-VC/cumplea-os/main/assets/mascotas/WhatsApp%20Image%202026-12-27%20at%2012.26.05.jpeg',
+  'https://raw.githubusercontent.com/Damian-VC/cumplea-os/main/assets/personales/WhatsApp%20Image%202026-12-27%20at%2012.26.35%20%281%29.jpeg',
+  'https://raw.githubusercontent.com/Damian-VC/cumplea-os/main/assets/mascotas/WhatsApp%20Image%202026-12-27%20at%2012.26.06.jpeg',
+  'https://raw.githubusercontent.com/Damian-VC/cumplea-os/main/assets/mascotas/WhatsApp%20Image%202026-12-27%20at%2012.26.11.jpeg',
+  'https://raw.githubusercontent.com/Damian-VC/cumplea-os/main/assets/mascotas/WhatsApp%20Image%202026-12-27%20at%2012.26.12.jpeg',
+  'https://raw.githubusercontent.com/Damian-VC/cumplea-os/main/assets/mascotas/WhatsApp%20Image%202026-12-27%20at%2012.26.13.jpeg',
+  'https://raw.githubusercontent.com/Damian-VC/cumplea-os/main/assets/personales/WhatsApp%20Image%202026-12-27%20at%2012.26.35%20%282%29.jpeg',
+  'https://raw.githubusercontent.com/Damian-VC/cumplea-os/main/assets/mascotas/WhatsApp%20Image%202026-12-27%20at%2012.26.14.jpeg',
+  'https://raw.githubusercontent.com/Damian-VC/cumplea-os/main/assets/mascotas/WhatsApp%20Image%202026-12-27%20at%2012.26.15%20%281%29.jpeg',
+  'https://raw.githubusercontent.com/Damian-VC/cumplea-os/main/assets/mascotas/WhatsApp%20Image%202026-12-27%20at%2012.26.15.jpeg',
+  'https://raw.githubusercontent.com/Damian-VC/cumplea-os/main/assets/mascotas/WhatsApp%20Image%202026-12-27%20at%2012.26.16.jpeg',
+  'https://raw.githubusercontent.com/Damian-VC/cumplea-os/main/assets/personales/WhatsApp%20Image%202026-12-27%20at%2012.26.35.jpeg',
+  'https://raw.githubusercontent.com/Damian-VC/cumplea-os/main/assets/mascotas/WhatsApp%20Image%202026-12-27%20at%2012.26.18.jpeg',
+  'https://raw.githubusercontent.com/Damian-VC/cumplea-os/main/assets/mascotas/WhatsApp%20Image%202026-12-27%20at%2012.26.20%20%281%29.jpeg',
+  'https://raw.githubusercontent.com/Damian-VC/cumplea-os/main/assets/mascotas/WhatsApp%20Image%202026-12-27%20at%2012.26.20%20%282%29.jpeg',
+  'https://raw.githubusercontent.com/Damian-VC/cumplea-os/main/assets/mascotas/WhatsApp%20Image%202026-12-27%20at%2012.26.20.jpeg',
+];
+const collageEl = document.getElementById('hero-collage');
+for (const src of collageImages) {
+  const img = document.createElement('img');
+  img.src = src;
+  img.alt = '';
+  img.loading = 'lazy';
+  collageEl.append(img);
+}
+
 const chipsEl = document.getElementById('hero-chips');
 for (const chip of [invitacion.fechaTexto, invitacion.lugarTexto]) {
   const span = document.createElement('span');
