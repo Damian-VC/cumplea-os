@@ -248,11 +248,17 @@ async function loadRsvp() {
         del.textContent = '✕';
         del.title = 'Borrar confirmación';
         del.addEventListener('click', async () => {
-          await fetch('/api/rsvp', {
+          const res = await fetch('/api/rsvp', {
             method: 'DELETE',
             headers: { 'Content-Type': 'application/json', 'x-admin-key': adminKey() },
             body: JSON.stringify({ name: person.name }),
-          });
+          }).catch(() => null);
+          if (res?.status === 401) {
+            sessionStorage.removeItem('adminKey');
+            window.alert('Clave incorrecta o ADMIN_KEY no configurada en Vercel.');
+          } else if (!res?.ok) {
+            window.alert('No se pudo borrar, inténtalo de nuevo.');
+          }
           loadRsvp();
         });
         li.append(del);
@@ -309,11 +315,20 @@ async function loadReservations() {
           rel.className = 'button secondary gift-button admin-release';
           rel.textContent = 'Liberar reserva (admin)';
           rel.addEventListener('click', async () => {
-            await fetch('/api/reserve', {
+            const res = await fetch('/api/reserve', {
               method: 'DELETE',
               headers: { 'Content-Type': 'application/json', 'x-admin-key': adminKey() },
               body: JSON.stringify({ itemId: btn.dataset.reserve }),
-            });
+            }).catch(() => null);
+            if (res?.status === 401) {
+              sessionStorage.removeItem('adminKey');
+              window.alert('Clave incorrecta o ADMIN_KEY no configurada en Vercel.');
+              return;
+            }
+            if (!res?.ok) {
+              window.alert('No se pudo liberar, inténtalo de nuevo.');
+              return;
+            }
             location.reload();
           });
           btn.after(rel);

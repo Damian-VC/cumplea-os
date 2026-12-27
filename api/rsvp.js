@@ -12,7 +12,7 @@ export default async function handler(req, res) {
         const { name, plusOne } = JSON.parse(raw);
         return { name, plusOne: Boolean(plusOne) };
       });
-      return sendJson(res, 200, { list });
+      return sendJson(res, 200, { list, adminConfigured: Boolean(process.env.ADMIN_KEY) });
     }
     if (req.method === 'POST') {
       const { name, plusOne, plusOneName, extra, website } = req.body || {};
