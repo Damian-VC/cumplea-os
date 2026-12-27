@@ -277,6 +277,16 @@ async function loadReservations() {
     if (!res.ok) return;
     const { reserved } = await res.json();
     document.querySelectorAll('[data-reserve]').forEach((btn) => {
+      if (reserved.includes(btn.dataset.reserve)) {
+        btn.textContent = 'Reservado ✓';
+        btn.disabled = true;
+      }
+    });
+  } catch { /* sin conexión: quedan como disponibles */ }
+}
+loadReservations();
+
+document.querySelectorAll('[data-reserve]').forEach((btn) => {
   btn.addEventListener('click', () => {
     if (btn.parentElement.querySelector('.reserve-form')) return;
     const form = document.createElement('form');
@@ -317,3 +327,22 @@ async function loadReservations() {
   });
 });
 
+
+// Menú: al hacer scroll la barra se reduce a hamburguesa a la izquierda
+const topbar = document.getElementById('topbar');
+const hamburger = document.getElementById('hamburger');
+const menuPanel = document.getElementById('menu-panel');
+const onScroll = () => topbar.classList.toggle('scrolled', window.scrollY > 120);
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+hamburger.addEventListener('click', () => {
+  const open = menuPanel.hidden;
+  menuPanel.hidden = !open;
+  hamburger.setAttribute('aria-expanded', String(open));
+});
+menuPanel.querySelectorAll('a').forEach((link) =>
+  link.addEventListener('click', () => {
+    menuPanel.hidden = true;
+    hamburger.setAttribute('aria-expanded', 'false');
+  }),
+);
