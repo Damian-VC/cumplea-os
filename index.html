@@ -5,40 +5,88 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Invitación de cumpleaños" />
-    <title>¡Estás invitado/a!</title>
+    <title>¡Te invito a mi cumpleaños!</title>
   </head>
   <body>
     <canvas id="confetti" aria-hidden="true"></canvas>
-    <main class="page">
-      <p class="eyebrow" id="eyebrow">Una noche para celebrar</p>
-      <h1 id="title">¡Cumpleaños!</h1>
-      <p class="subtitle" id="subtitle">Estás invitado/a a celebrar</p>
 
-      <section class="details" aria-label="Detalles de la celebración">
-        <div class="card">
-          <span class="label">Fecha</span>
-          <strong id="date">Por confirmar</strong>
-        </div>
-        <div class="card">
-          <span class="label">Hora</span>
-          <strong id="time">Por confirmar</strong>
-        </div>
-        <div class="card">
-          <span class="label">Lugar</span>
-          <strong id="place">Por confirmar</strong>
+    <header class="hero">
+      <p class="eyebrow" id="eyebrow">Una noche para celebrar</p>
+      <h1 id="title">¡Te invito a mi cumpleaños!</h1>
+      <p class="subtitle" id="subtitle"></p>
+      <p class="hero-meta" id="hero-meta"></p>
+      <div class="actions">
+        <a class="button primary" href="#confirmar">Confirmar asistencia</a>
+        <a class="button" href="#wishlist">Ver wishlist</a>
+        <button class="button ghost" id="celebrate" type="button">¡A celebrar!</button>
+      </div>
+      <p class="countdown" id="countdown" hidden></p>
+    </header>
+
+    <main>
+      <section class="section" id="detalles">
+        <h2>La celebración</h2>
+        <p class="description" id="description"></p>
+        <div class="details">
+          <div class="card">
+            <span class="label">Cuándo</span>
+            <strong id="date">Por confirmar</strong>
+          </div>
+          <div class="card">
+            <span class="label">Dónde</span>
+            <strong id="place">Por confirmar</strong>
+            <a id="maps" href="#" target="_blank" rel="noreferrer" hidden>Cómo llegar</a>
+          </div>
+          <div class="card">
+            <span class="label">Hora de llegada</span>
+            <strong id="arrival">Por confirmar</strong>
+          </div>
+          <div class="card">
+            <span class="label">Nota</span>
+            <strong id="note">—</strong>
+          </div>
         </div>
       </section>
 
-      <p class="countdown" id="countdown" hidden></p>
+      <section class="section" id="wishlist">
+        <h2>Wishlist</h2>
+        <p class="description" id="wishlist-intro"></p>
+        <div class="wishlist" id="wishlist-items"></div>
+      </section>
 
-      <div class="actions">
-        <a class="button primary" id="rsvp" href="#" hidden>Confirmar asistencia</a>
-        <a class="button" id="maps" href="#" target="_blank" rel="noreferrer" hidden>Cómo llegar</a>
-        <button class="button" id="celebrate" type="button">¡A celebrar!</button>
-      </div>
-
-      <p class="note" id="note"></p>
+      <section class="section" id="confirmar">
+        <h2>Confirmar asistencia</h2>
+        <p class="description">
+          Completa tus datos y te llevamos a WhatsApp con el mensaje listo para enviar.
+        </p>
+        <form class="rsvp" id="rsvp-form">
+          <label>
+            Tu nombre
+            <input id="rsvp-name" type="text" autocomplete="name" placeholder="Ej: Ana Pérez" />
+          </label>
+          <label>
+            ¿Vienes con alguien más?
+            <select id="rsvp-guests">
+              <option value="Voy solo/a">Voy solo/a</option>
+              <option value="Voy con 1 acompañante">Voy con 1 acompañante</option>
+              <option value="Voy con 2 acompañantes">Voy con 2 acompañantes</option>
+              <option value="Voy con 3 o más acompañantes">Voy con 3 o más acompañantes</option>
+            </select>
+          </label>
+          <label>
+            Algo que quieras avisar (opcional)
+            <input id="rsvp-extra" type="text" placeholder="Ej: llego un poco más tarde" />
+          </label>
+          <button class="button primary" type="submit">Confirmar por WhatsApp</button>
+          <p class="hint" id="rsvp-hint" hidden></p>
+        </form>
+      </section>
     </main>
+
+    <footer>
+      <p id="footer"></p>
+    </footer>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

@@ -6,24 +6,25 @@
 }
 
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  min-height: 100svh;
   background:
     radial-gradient(60rem 40rem at 15% -10%, rgba(255, 93, 143, 0.45), transparent 60%),
     radial-gradient(50rem 36rem at 90% 110%, rgba(142, 202, 230, 0.35), transparent 60%),
     linear-gradient(160deg, #160b24, #2b1055 55%, #160b24);
+  background-attachment: fixed;
 }
 
 #confetti {
   position: fixed;
   inset: 0;
   pointer-events: none;
+  z-index: 10;
 }
 
-.page {
-  position: relative;
+.hero {
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -44,6 +45,7 @@ body {
 
 h1 {
   margin: 0;
+  max-width: 12ch;
   font-size: clamp(3rem, 13vw, 7.5rem);
   line-height: 0.95;
   font-weight: 900;
@@ -55,38 +57,13 @@ h1 {
 
 .subtitle {
   margin: 0;
+  max-width: 38rem;
   font-size: clamp(1.1rem, 4vw, 1.6rem);
   color: #f3e8ff;
 }
 
-.details {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1rem;
-  margin-top: 1rem;
-}
-
-.card {
-  min-width: 10rem;
-  padding: 1rem 1.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 1.25rem;
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(8px);
-}
-
-.card .label {
-  display: block;
-  font-size: 0.75rem;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: #ffd6e7;
-  margin-bottom: 0.4rem;
-}
-
-.card strong { font-size: 1.15rem; }
-
+.hero-meta { margin: 0; font-weight: 700; letter-spacing: 0.08em; color: #ffe5ec; }
+.hero-meta:empty { display: none; }
 .countdown { margin: 0; color: #ffe5ec; font-weight: 600; }
 
 .actions {
@@ -111,12 +88,116 @@ h1 {
 }
 
 .button:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.18); }
-
 .button.primary {
   border-color: transparent;
   background: linear-gradient(90deg, #ff5d8f, #ffb703);
   color: #2b1055;
 }
+.button.ghost { background: transparent; }
 
-.note { margin: 0; color: #e9d5ff; }
-.note:empty { display: none; }
+main {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 4rem;
+  display: grid;
+  gap: 4.5rem;
+}
+
+.section { scroll-margin-top: 2rem; }
+
+.section h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 7vw, 3.25rem);
+  font-weight: 900;
+}
+
+.description {
+  margin: 0 0 1.75rem;
+  max-width: 42rem;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #f3e8ff;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+}
+
+.card, .gift {
+  padding: 1.25rem 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+}
+
+.card .label {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #ffd6e7;
+  margin-bottom: 0.4rem;
+}
+
+.card strong { font-size: 1.15rem; line-height: 1.4; }
+.card a { display: inline-block; margin-top: 0.6rem; color: #8ecae6; font-weight: 700; }
+
+.wishlist {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+}
+
+.gift h3 { margin: 0 0 0.5rem; font-size: 1.2rem; }
+.gift p { margin: 0 0 1rem; line-height: 1.5; color: #f3e8ff; }
+
+.gift-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.price {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 183, 3, 0.2);
+  color: #ffd166;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.gift-meta a { color: #8ecae6; font-weight: 700; }
+
+.rsvp {
+  display: grid;
+  gap: 1rem;
+  max-width: 32rem;
+}
+
+.rsvp label {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 700;
+}
+
+.rsvp input, .rsvp select {
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 0.9rem;
+  background: rgba(22, 11, 36, 0.65);
+  color: inherit;
+  font: inherit;
+}
+
+.rsvp .button { justify-self: start; }
+.hint { margin: 0; color: #ffd166; }
+
+footer {
+  padding: 2rem 1.25rem 3rem;
+  text-align: center;
+  color: #e9d5ff;
+}
