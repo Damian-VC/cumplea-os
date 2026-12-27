@@ -1,0 +1,122 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #160b24;
+  color: #fff7fb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background:
+    radial-gradient(60rem 40rem at 15% -10%, rgba(255, 93, 143, 0.45), transparent 60%),
+    radial-gradient(50rem 36rem at 90% 110%, rgba(142, 202, 230, 0.35), transparent 60%),
+    linear-gradient(160deg, #160b24, #2b1055 55%, #160b24);
+}
+
+#confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.page {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem 1.25rem;
+  gap: 1.25rem;
+}
+
+.eyebrow {
+  margin: 0;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  color: #ffd6e7;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(3rem, 13vw, 7.5rem);
+  line-height: 0.95;
+  font-weight: 900;
+  background: linear-gradient(90deg, #ffb703, #ff5d8f, #cdb4db);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: clamp(1.1rem, 4vw, 1.6rem);
+  color: #f3e8ff;
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.card {
+  min-width: 10rem;
+  padding: 1rem 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+}
+
+.card .label {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #ffd6e7;
+  margin-bottom: 0.4rem;
+}
+
+.card strong { font-size: 1.15rem; }
+
+.countdown { margin: 0; color: #ffe5ec; font-weight: 600; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.button {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  padding: 0.8rem 1.6rem;
+  background: rgba(255, 255, 255, 0.1);
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.button:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.18); }
+
+.button.primary {
+  border-color: transparent;
+  background: linear-gradient(90deg, #ff5d8f, #ffb703);
+  color: #2b1055;
+}
+
+.note { margin: 0; color: #e9d5ff; }
+.note:empty { display: none; }

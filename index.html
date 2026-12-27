@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Invitación de cumpleaños" />
+    <title>¡Estás invitado/a!</title>
+  </head>
+  <body>
+    <canvas id="confetti" aria-hidden="true"></canvas>
+    <main class="page">
+      <p class="eyebrow" id="eyebrow">Una noche para celebrar</p>
+      <h1 id="title">¡Cumpleaños!</h1>
+      <p class="subtitle" id="subtitle">Estás invitado/a a celebrar</p>
+
+      <section class="details" aria-label="Detalles de la celebración">
+        <div class="card">
+          <span class="label">Fecha</span>
+          <strong id="date">Por confirmar</strong>
+        </div>
+        <div class="card">
+          <span class="label">Hora</span>
+          <strong id="time">Por confirmar</strong>
+        </div>
+        <div class="card">
+          <span class="label">Lugar</span>
+          <strong id="place">Por confirmar</strong>
+        </div>
+      </section>
+
+      <p class="countdown" id="countdown" hidden></p>
+
+      <div class="actions">
+        <a class="button primary" id="rsvp" href="#" hidden>Confirmar asistencia</a>
+        <a class="button" id="maps" href="#" target="_blank" rel="noreferrer" hidden>Cómo llegar</a>
+        <button class="button" id="celebrate" type="button">¡A celebrar!</button>
+      </div>
+
+      <p class="note" id="note"></p>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
