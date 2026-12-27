@@ -1,3 +1,4 @@
+// Confirmaciones de asistencia (ADMIN_KEY protege el borrado)
 import { redis, redisConfigured, clean, rateLimit, sendJson } from './_redis.js';
 
 const KEY = 'rsvp:vanessa';
