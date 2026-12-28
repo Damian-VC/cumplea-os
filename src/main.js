@@ -8,13 +8,12 @@ const invitacion = {
   anfitrion: 'Vanessa',
   titulo: '¡Te invito a mi cumpleaños!',
   bajada:
-    'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-  descripcion:
-    'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.',
+    'Con mucho cariño los invito a celebrar un nuevo año conmigo. Esta vez la temática será «¡Me equivoqué de lugar!», solo outfits producidos 😈',
+  descripcion: 'Todo lo que tienes que saber para llegar a nuestra cita.',
   fechaTexto: 'Viernes 29 de enero de 2027 · desde las 20:00 hrs',
   lugarTexto: 'Sala multiuso de la Torre A, Arcadia 1431, San Miguel',
   horaLlegada: 'Desde las 20:00 hrs',
-  nota: 'Si traes acompañante, avísame al confirmar para organizar los cupos y la comida.',
+  nota: 'Si traes acompañante, avísame al confirmar.',
   fechaISO: '2027-01-29T20:00:00-03:00',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Arcadia+1431%2C+San+Miguel',
   wishlistIntro:
