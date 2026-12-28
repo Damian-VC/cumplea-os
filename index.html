@@ -97,10 +97,6 @@
       <section class="section confirm" id="confirmar">
         <div>
           <h2>Confirmar asistencia</h2>
-          <p class="description">
-            Cuéntame si vienes para guardarte un lugarcito. Y si traes a alguien, mejor avisar
-            ahora que improvisar ese día.
-          </p>
         </div>
         <form class="rsvp" id="rsvp-form">
           <input id="rsvp-name" type="text" autocomplete="name" placeholder="Tu nombre" aria-label="Tu nombre" />
@@ -139,7 +135,13 @@
       <section class="section" id="wishlist">
         <h2>Wishlist</h2>
         <p class="description" id="wishlist-intro"></p>
-        <div class="wishlist" id="wishlist-items"></div>
+        <p class="wishlist-warning">Importante: ¡sin chocolates! 🚫🍫</p>
+        <div class="carousel">
+          <button class="carousel-btn" id="wishlist-prev" type="button" aria-label="Regalos anteriores">‹</button>
+          <div class="wishlist" id="wishlist-items"></div>
+          <button class="carousel-btn" id="wishlist-next" type="button" aria-label="Más regalos">›</button>
+        </div>
+        <div class="carousel-dots" id="wishlist-dots"></div>
       </section>
 
     </main>

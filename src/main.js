@@ -8,7 +8,7 @@ const invitacion = {
   anfitrion: 'Vanessa',
   titulo: '¡Te invito a mi cumpleaños!',
   bajada:
-    'Con mucho cariño los invito a celebrar un nuevo año conmigo. Esta vez la temática será «¡Me equivoqué de lugar!», solo outfits producidos 😈',
+    'Con mucho cariño los invito a celebrar un nuevo año conmigo. Esta vez la temática será "¡Me equivoqué de lugar!", solo outfits producidos 😈',
   descripcion: 'Todo lo que tienes que saber para llegar a nuestra cita.',
   fechaTexto: 'Viernes 29 de enero de 2027 · desde las 20:00 hrs',
   lugarTexto: 'Sala multiuso de la Torre A, Arcadia 1431, San Miguel',
@@ -19,42 +19,25 @@ const invitacion = {
   wishlistIntro:
     'Si no sabes qué regalarme y puedes hacerlo, estas cosas me podrían gustar.',
   wishlist: [
-    {
-      nombre: 'Un libro que te haya gustado',
-      detalle: 'Con una dedicatoria en la primera página, mejor todavía.',
-      emoji: '📚',
-      url: 'https://www.buscalibre.cl/libros/search?q=manga',
-    },
-    {
-      nombre: 'Una figura coleccionable',
-      detalle: 'Pequeña, para el escritorio.',
-      emoji: '🧸',
-      url: 'https://listado.mercadolibre.cl/figura-coleccionable',
-    },
-    {
-      nombre: 'Una planta para la casa',
-      detalle: 'De interior y fácil de cuidar, por favor.',
-      emoji: '🪴',
-      url: 'https://www.sodimac.cl/sodimac-cl/search?Ntt=planta%20interior',
-    },
-    {
-      nombre: 'Gift card de librería o café',
-      detalle: 'Para gastarla pensando en ti.',
-      emoji: '🎁',
-      url: 'https://www.buscalibre.cl/',
-    },
-    {
-      nombre: 'Juegos de mesa',
-      detalle: 'Para las próximas juntas. Si es para hartos jugadores, mejor.',
-      emoji: '🎲',
-      url: '',
-    },
-    {
-      nombre: 'Algo rico para compartir',
-      detalle: 'Un vino, chocolates o lo que se te ocurra para la mesa.',
-      emoji: '🍷',
-      url: '',
-    },
+    { nombre: 'Gift card de mi tatuador favorito', detalle: 'Lo que sea su cariño', emoji: '🖋️', url: 'https://www.instagram.com/seiscaminosdeldolor' },
+    { nombre: 'Tacita de Snobi', detalle: '', emoji: '☕', url: 'https://www.instagram.com/share/HtmKWahLx' },
+    { nombre: 'Vinilo AM — Arctic Monkeys', detalle: '', emoji: '💿', url: 'https://thrills.cl/products/arctic-monkeys-am-dl-card' },
+    { nombre: 'Vinilo Papota — Ca7riel y Paco Amoroso', detalle: '', emoji: '💿', url: 'https://capridiscos.cl/products/catriel-y-paco-amoroso-papota-tiny-desk-lp-vinilo-oficial' },
+    { nombre: 'Vinilo La vida era más corta — Milo J', detalle: '', emoji: '💿', url: 'https://tocadiscos.cl/producto/milo-j-la-vida-era-mas-corta-2lp/' },
+    { nombre: 'Delineador Maybelline Master Ink / Lasting Drama matte waterproof', detalle: '', emoji: '🖊️', url: 'https://www.farmaciasahumada.cl/delineador-de-ojos-maybelline-lasting-drama-matte-waterproof-4-ml-83527.html' },
+    { nombre: 'Entraditas al cine', detalle: '', emoji: '🎬', url: '' },
+    { nombre: 'Vinilo Clancy — Twenty One Pilots', detalle: '', emoji: '💿', url: 'https://www.plazamusica.cl/product/vinilo-twenty-one-pilots-clancy-1lp' },
+    { nombre: 'Plumones Sharpie doble punta, colores', detalle: '', emoji: '🖍️', url: 'https://www.falabella.com/falabella-cl/product/144608888/Marcador-Sharpie-Doble-Punta-8-colores-Permanente/144608889' },
+    { nombre: 'Cuadro de un álbum que me guste', detalle: '', emoji: '🖼️', url: 'https://copstorecl.com/' },
+    { nombre: 'Teabags de Adagio', detalle: '', emoji: '🍵', url: 'https://adagio.cl/collections/regalos-teabags' },
+    { nombre: 'Matcha ceremonial AOI', detalle: '', emoji: '🍵', url: 'https://www.lider.cl/ip/Matcha-Ceremonial-AOI-30-g/00063146521353' },
+    { nombre: 'Cositas varias de HxH', detalle: '', emoji: '🎁', url: '' },
+    { nombre: 'Cositas varias de Avatar: The Last Airbender', detalle: '', emoji: '🎁', url: '' },
+    { nombre: 'Jueguitos de mesa', detalle: '', emoji: '🎲', url: '' },
+    { nombre: 'Salida a brunchear', detalle: '', emoji: '🥐', url: '' },
+    { nombre: 'Wallflower White Tea & Sage — Bath & Body Works', detalle: '', emoji: '🌿', url: 'https://www.bathandbodyworks.cl/white-tea-sage-14006359-bw1619' },
+    { nombre: 'Set de aritos SIN NÍQUEL', detalle: '', emoji: '✨', url: '' },
+    { nombre: 'Cuadros de cositas bonitas, distintos tamaños', detalle: 'Lo que sea su cariño', emoji: '🖼️', url: '' },
   ],
 };
 
@@ -350,6 +333,35 @@ async function loadReservations() {
   } catch { /* sin conexión: quedan como disponibles */ }
 }
 loadReservations();
+
+// Carrusel de la wishlist: flechas y puntos por página
+const track = document.getElementById('wishlist-items');
+const dotsEl = document.getElementById('wishlist-dots');
+const pageCount = () => Math.max(1, Math.round(track.scrollWidth / track.clientWidth));
+const renderDots = () => {
+  const pages = pageCount();
+  const current = Math.min(pages - 1, Math.round(track.scrollLeft / track.clientWidth));
+  dotsEl.innerHTML = '';
+  for (let i = 0; i < pages; i++) {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'carousel-dot' + (i === current ? ' active' : '');
+    dot.setAttribute('aria-label', `Ir a la página ${i + 1} de la wishlist`);
+    dot.addEventListener('click', () =>
+      track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }),
+    );
+    dotsEl.append(dot);
+  }
+};
+document.getElementById('wishlist-prev').addEventListener('click', () =>
+  track.scrollBy({ left: -track.clientWidth, behavior: 'smooth' }),
+);
+document.getElementById('wishlist-next').addEventListener('click', () =>
+  track.scrollBy({ left: track.clientWidth, behavior: 'smooth' }),
+);
+track.addEventListener('scroll', () => requestAnimationFrame(renderDots), { passive: true });
+window.addEventListener('resize', renderDots);
+renderDots();
 
 document.querySelectorAll('[data-reserve]').forEach((btn) => {
   btn.addEventListener('click', () => {
