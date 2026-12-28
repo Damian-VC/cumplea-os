@@ -276,7 +276,7 @@ main {
 .carousel-dots { display: flex; justify-content: center; gap: 0.45rem; margin-top: 0.4rem; }
 .carousel-dot {
   width: 0.65rem; height: 0.65rem; border-radius: 999px; cursor: pointer;
-  border: none; background: var(--line); padding: 0;
+  border: none; background: #d9c8ef; padding: 0;
 }
 .carousel-dot.active { background: var(--forest); }
 .wishlist-warning { font-weight: 800; color: var(--forest); margin: 0.4rem 0 1rem; }
