@@ -19,23 +19,23 @@ const invitacion = {
   wishlistIntro:
     'Si no sabes qué regalarme y puedes hacerlo, estas cosas me podrían gustar.',
   wishlist: [
-    { nombre: 'Gift card de mi tatuador favorito', detalle: 'Lo que sea su cariño', emoji: '🖋️', url: 'https://www.instagram.com/seiscaminosdeldolor' },
+    { nombre: 'Gift card de mi tatuador favorito', detalle: 'Lo que sea su cariño', emoji: '🖋️', url: 'https://www.instagram.com/seiscaminosdeldolor', imagen: 'https://customlabtattoo.com/cdn/shop/files/CustomLabTattooGIFTCARD_100.png?v=1720687900&width=533' },
     { nombre: 'Tacita de Snobi', detalle: '', emoji: '☕', url: 'https://www.instagram.com/share/HtmKWahLx' },
-    { nombre: 'Vinilo AM — Arctic Monkeys', detalle: '', emoji: '💿', url: 'https://thrills.cl/products/arctic-monkeys-am-dl-card' },
-    { nombre: 'Vinilo Papota — Ca7riel y Paco Amoroso', detalle: '', emoji: '💿', url: 'https://capridiscos.cl/products/catriel-y-paco-amoroso-papota-tiny-desk-lp-vinilo-oficial' },
-    { nombre: 'Vinilo La vida era más corta — Milo J', detalle: '', emoji: '💿', url: 'https://tocadiscos.cl/producto/milo-j-la-vida-era-mas-corta-2lp/' },
-    { nombre: 'Delineador Maybelline Master Ink / Lasting Drama matte waterproof', detalle: '', emoji: '🖊️', url: 'https://www.farmaciasahumada.cl/delineador-de-ojos-maybelline-lasting-drama-matte-waterproof-4-ml-83527.html' },
+    { nombre: 'Vinilo AM — Arctic Monkeys', detalle: '', emoji: '💿', url: 'https://thrills.cl/products/arctic-monkeys-am-dl-card', imagen: 'https://cdn.shopify.com/s/files/1/0879/4144/7984/files/ARCTIC3.png?v=1725410395' },
+    { nombre: 'Vinilo Papota — Ca7riel y Paco Amoroso', detalle: '', emoji: '💿', url: 'https://capridiscos.cl/products/catriel-y-paco-amoroso-papota-tiny-desk-lp-vinilo-oficial', imagen: 'https://capridiscos.cl/cdn/shop/files/catriel-paco-amoroso-papota-vinilo.png?v=1791846787&width=800' },
+    { nombre: 'Vinilo La vida era más corta — Milo J', detalle: '', emoji: '💿', url: 'https://tocadiscos.cl/producto/milo-j-la-vida-era-mas-corta-2lp/', imagen: 'https://capridiscos.cl/cdn/shop/files/milo-j-la-vida-era-mas-corta-vinilo.png?v=1795026643&width=800' },
+    { nombre: 'Delineador Maybelline Master Ink / Lasting Drama matte waterproof', detalle: '', emoji: '🖊️', url: 'https://www.farmaciasahumada.cl/delineador-de-ojos-maybelline-lasting-drama-matte-waterproof-4-ml-83527.html', imagen: 'https://cdn.shopify.com/s/files/1/0353/2659/1109/products/Y7422491_e2903ce7-c605-4393-af40-7f84be1f40d0_600x.jpg?v=1606421255' },
     { nombre: 'Entraditas al cine', detalle: '', emoji: '🎬', url: '' },
-    { nombre: 'Vinilo Clancy — Twenty One Pilots', detalle: '', emoji: '💿', url: 'https://www.plazamusica.cl/product/vinilo-twenty-one-pilots-clancy-1lp' },
-    { nombre: 'Plumones Sharpie doble punta, colores', detalle: '', emoji: '🖍️', url: 'https://www.falabella.com/falabella-cl/product/144608888/Marcador-Sharpie-Doble-Punta-8-colores-Permanente/144608889' },
-    { nombre: 'Cuadro de un álbum que me guste', detalle: '', emoji: '🖼️', url: 'https://copstorecl.com/' },
-    { nombre: 'Teabags de Adagio', detalle: '', emoji: '🍵', url: 'https://adagio.cl/collections/regalos-teabags' },
-    { nombre: 'Matcha ceremonial AOI', detalle: '', emoji: '🍵', url: 'https://www.lider.cl/ip/Matcha-Ceremonial-AOI-30-g/00063146521353' },
+    { nombre: 'Vinilo Clancy — Twenty One Pilots', detalle: '', emoji: '💿', url: 'https://www.plazamusica.cl/product/vinilo-twenty-one-pilots-clancy-1lp', imagen: 'https://www.toucanrecords.com/cdn/shop/files/twenty-one-pilots-clancy-packshot-0998.jpg?v=1718825793&width=800' },
+    { nombre: 'Plumones Sharpie doble punta, colores', detalle: '', emoji: '🖍️', url: 'https://www.falabella.com/falabella-cl/product/144608888/Marcador-Sharpie-Doble-Punta-8-colores-Permanente/144608889', imagen: 'https://cdn.shopify.com/s/files/1/2129/8167/products/33616410119_4_20.jpg?v=1709266003' },
+    { nombre: 'Cuadro de un álbum que me guste', detalle: '', emoji: '🖼️', url: 'https://copstorecl.com/', imagen: 'https://copstorecl.com/cdn/shop/files/SHOPIFY_18.png?v=1779171281&width=533' },
+    { nombre: 'Teabags de Adagio', detalle: '', emoji: '🍵', url: 'https://adagio.cl/collections/regalos-teabags', imagen: 'https://adagio.cl/cdn/shop/files/caja36teabags.webp?v=1768938939&width=800' },
+    { nombre: 'Matcha ceremonial AOI', detalle: '', emoji: '🍵', url: 'https://www.lider.cl/ip/Matcha-Ceremonial-AOI-30-g/00063146521353', imagen: 'https://media.falabella.com/falabellaCL/152491018_01/public' },
     { nombre: 'Cositas varias de HxH', detalle: '', emoji: '🎁', url: '' },
     { nombre: 'Cositas varias de Avatar: The Last Airbender', detalle: '', emoji: '🎁', url: '' },
     { nombre: 'Jueguitos de mesa', detalle: '', emoji: '🎲', url: '' },
     { nombre: 'Salida a brunchear', detalle: '', emoji: '🥐', url: '' },
-    { nombre: 'Wallflower White Tea & Sage — Bath & Body Works', detalle: '', emoji: '🌿', url: 'https://www.bathandbodyworks.cl/white-tea-sage-14006359-bw1619' },
+    { nombre: 'Wallflower White Tea & Sage — Bath & Body Works', detalle: '', emoji: '🌿', url: 'https://www.bathandbodyworks.cl/white-tea-sage-14006359-bw1619', imagen: 'https://www.bathandbodyworks.com/on/demandware.static/-/Sites-master-catalog/default/dwbec436ca/hires/028008671_alt_1.jpg?sw=600&q=75' },
     { nombre: 'Set de aritos SIN NÍQUEL', detalle: '', emoji: '✨', url: '' },
     { nombre: 'Cuadros de cositas bonitas, distintos tamaños', detalle: 'Lo que sea su cariño', emoji: '🖼️', url: '' },
   ],
@@ -142,6 +142,16 @@ invitacion.wishlist.forEach((item, index) => {
   thumb.className = 'gift-thumb';
   thumb.textContent = item.emoji || '🎁';
   thumb.setAttribute('aria-hidden', 'true');
+  if (item.imagen) {
+    const img = document.createElement('img');
+    img.src = item.imagen;
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.referrerPolicy = 'no-referrer';
+    img.addEventListener('error', () => img.remove());
+    thumb.append(img);
+  }
   card.append(thumb);
 
   const name = document.createElement('h3');
