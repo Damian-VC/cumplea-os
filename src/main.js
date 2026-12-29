@@ -310,7 +310,6 @@ document.getElementById('rsvp-form').addEventListener('submit', async (event) =>
       name,
       plusOne: plusOneCheckbox.checked,
       plusOneName: plusOneName.value,
-      extra: document.getElementById('rsvp-extra').value,
       website: document.getElementById('rsvp-website').value,
     }),
   }).catch(() => null);
