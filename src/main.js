@@ -10,11 +10,11 @@ const invitacion = {
   bajada:
     'Con mucho cariño los invito a celebrar un nuevo año conmigo. Esta vez la temática será "¡Me equivoqué de lugar!", solo outfits producidos 😈',
   descripcion: 'Todo lo que tienes que saber para llegar a nuestra cita.',
-  fechaTexto: 'Viernes 29 de enero de 2027 · desde las 19:00 hrs',
+  fechaTexto: 'Viernes 29 de enero de 2027 · desde las 20:00 hrs',
   lugarTexto: 'Sala multiuso de la Torre A, Arcadia 1431, San Miguel',
-  horaLlegada: 'Desde las 19:00 hrs',
+  horaLlegada: 'Desde las 20:00 hrs',
   nota: 'Si traes acompañante, avísame al confirmar.',
-  fechaISO: '2027-01-29T19:00:00-03:00',
+  fechaISO: '2027-01-29T20:00:00-03:00',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Arcadia+1431%2C+San+Miguel',
   wishlistIntro:
     'Si no sabes qué regalarme y puedes hacerlo, estas cosas me podrían gustar.',
@@ -234,7 +234,30 @@ async function loadRsvp() {
     ul.innerHTML = '';
     for (const person of list) {
       const li = document.createElement('li');
-      li.textContent = person.name + (person.plusOne ? ' +1' : '');
+      if (person.plusOne && person.plusOneName) {
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'plus-one-toggle';
+        toggle.setAttribute('aria-expanded', 'false');
+        const label = document.createElement('span');
+        label.textContent = person.name + ' +1';
+        const chevron = document.createElement('span');
+        chevron.className = 'plus-one-chevron';
+        chevron.textContent = '▾';
+        toggle.append(label, chevron);
+        const detail = document.createElement('div');
+        detail.className = 'plus-one-detail';
+        detail.hidden = true;
+        detail.textContent = 'con ' + person.plusOneName;
+        toggle.addEventListener('click', () => {
+          detail.hidden = !detail.hidden;
+          toggle.setAttribute('aria-expanded', String(!detail.hidden));
+          li.classList.toggle('open', !detail.hidden);
+        });
+        li.append(toggle, detail);
+      } else {
+        li.textContent = person.name + (person.plusOne ? ' +1' : '');
+      }
       if (isAdmin) {
         const del = document.createElement('button');
         del.className = 'admin-del';

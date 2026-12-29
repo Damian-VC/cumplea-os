@@ -9,8 +9,8 @@ export default async function handler(req, res) {
     if (req.method === 'GET') {
       const items = await redis(['LRANGE', KEY, 0, -1]);
       const list = (items || []).map((raw) => {
-        const { name, plusOne } = JSON.parse(raw);
-        return { name, plusOne: Boolean(plusOne) };
+        const { name, plusOne, plusOneName } = JSON.parse(raw);
+        return { name, plusOne: Boolean(plusOne), plusOneName: plusOneName || '' };
       });
       return sendJson(res, 200, { list, adminConfigured: Boolean(process.env.ADMIN_KEY) });
     }
